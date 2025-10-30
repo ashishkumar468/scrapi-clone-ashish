@@ -1,0 +1,60 @@
+{
+  "name": "@strapi/plugin-audit-log",
+  "version": "1.0.0",
+  "description": "Automated audit logging for all content changes in Strapi",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/strapi/strapi.git"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Strapi Solutions SAS",
+    "email": "hi@strapi.io",
+    "url": "https://strapi.io"
+  },
+  "maintainers": [
+    {
+      "name": "Strapi Solutions SAS",
+      "email": "hi@strapi.io",
+      "url": "https://strapi.io"
+    }
+  ],
+  "exports": {
+    "./strapi-server": {
+      "types": "./dist/server/src/index.d.ts",
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "pack-up build",
+    "clean": "pack-up clean",
+    "lint": "run -T eslint .",
+    "test:unit": "run -T jest",
+    "watch": "pack-up watch"
+  },
+  "dependencies": {
+    "lodash": "4.17.21"
+  },
+  "devDependencies": {
+    "@strapi/pack-up": "5.0.0",
+    "@strapi/types": "workspace:*"
+  },
+  "peerDependencies": {
+    "@strapi/strapi": "^5.0.0 || ^5.0.0-beta || ^5.0.0-alpha || ^5.0.0-rc"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=22.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "displayName": "Audit Log",
+    "name": "audit-log",
+    "description": "Automated audit logging for content changes",
+    "kind": "plugin",
+    "required": false
+  }
+}

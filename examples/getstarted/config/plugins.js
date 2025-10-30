@@ -1,6 +1,15 @@
 'use strict';
 
 module.exports = () => ({
+  'audit-log': {
+    enabled: true,
+    config: {
+      enabled: true,
+      excludeContentTypes: [],
+      retentionDays: 90,
+      enableIpTracking: true,
+    },
+  },
   graphql: {
     enabled: true,
     config: {
